@@ -1,10 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { 
-  getTilopayBearerToken, 
-  verifyTilopayTransaction, 
-  mapTilopayStatusToWooCommerce,
-  type TilopayWebhookPayload 
-} from '@/lib/tilopay';
+
+// NOTA: Webhook S2S de TiloPay NO terminado (resto de un intento anterior).
+// El flujo de pago real NO lo usa: TiloPay redirige a /api/tilopay/callback,
+// no aquí. Las funciones S2S (getTilopayBearerToken, verifyTilopayTransaction,
+// mapTilopayStatusToWooCommerce) y el tipo TilopayWebhookPayload nunca se
+// implementaron en @/lib/tilopay; se dejan stubs explícitos para que el archivo
+// compile bajo Next 16. Si se retoma el webhook S2S, implementarlos de verdad.
+async function getTilopayBearerToken(): Promise<string> {
+  throw new Error('getTilopayBearerToken no está implementado (webhook TiloPay sin terminar).');
+}
+async function verifyTilopayTransaction(_bearerToken: string, _orderNumber: string): Promise<unknown> {
+  throw new Error('verifyTilopayTransaction no está implementado (webhook TiloPay sin terminar).');
+}
+function mapTilopayStatusToWooCommerce(status: string): string {
+  // Sin mapeo real: se devuelve el estado tal cual para no inventar transiciones.
+  return status;
+}
 
 // In-memory cache for processed orders (prevent double processing)
 // In production, consider using Redis or database

@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getTilopaySDKToken, validateTilopayConfig } from '@/lib/tilopay';
+import { validateTilopayConfig } from '@/lib/tilopay';
+
+// NOTA: Ruta de integración TiloPay NO terminada (resto de un intento anterior).
+// El flujo de pago real NO la usa. `getTilopaySDKToken` nunca se implementó en
+// @/lib/tilopay; stub explícito para que compile bajo Next 16. Ver /auth/route.ts.
+async function getTilopaySDKToken(): Promise<string> {
+  throw new Error('getTilopaySDKToken no está implementado (ruta TiloPay sin terminar).');
+}
 
 export async function POST(request: NextRequest) {
   try {

@@ -1,5 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getTilopayBearerToken, validateTilopayConfig, tilopayConfig } from '@/lib/tilopay';
+import { validateTilopayConfig, tilopayConfig } from '@/lib/tilopay';
+
+// NOTA: Ruta de integración TiloPay NO terminada (resto de un intento anterior).
+// El flujo de pago real NO la usa (usa /api/tilopay/process-payment + /callback).
+// `getTilopayBearerToken` nunca se implementó en @/lib/tilopay; stub explícito
+// para que el archivo compile bajo Next 16. Ver /auth/route.ts.
+async function getTilopayBearerToken(): Promise<string> {
+  throw new Error('getTilopayBearerToken no está implementado (ruta TiloPay sin terminar).');
+}
 
 export async function POST(request: NextRequest) {
   try {
