@@ -58,6 +58,13 @@ const nextConfig = {
       },
     ];
   },
+  // Next 16 activa Turbopack por defecto. Como abajo definimos un webpack()
+  // personalizado (regla para video .mp4/.webm), Next aborta el build si no hay
+  // también un bloque turbopack. Vercel ignora el flag --webpack de los scripts
+  // y corre su propio `next build`, así que la config debe vivir aquí.
+  // Un turbopack vacío le indica a Next que el webpack() es intencional y el
+  // build (dev con --webpack, prod en Vercel) usa webpack sin error.
+  turbopack: {},
   webpack(config) {
     // Agregar regla para manejar archivos multimedia
     config.module.rules.push({

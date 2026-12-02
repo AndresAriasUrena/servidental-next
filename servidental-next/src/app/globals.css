@@ -1,10 +1,12 @@
+/* WordPress Gutenberg block styles for full-width content */
+/* Debe ir ANTES de las directivas @tailwind: la regla CSS exige que todo @import
+   preceda al resto de reglas, y @tailwind se expande en cientos de reglas. Turbopack
+   (Next 16) lo valida de forma estricta; dejarlo después rompía el build. */
+@import '../styles/wp-gutenberg.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* WordPress Gutenberg block styles for full-width content */
-@import '../styles/wp-gutenberg.css';
 
 /* Oculta la scrollbar en tiras horizontales (categorías del home) manteniendo el scroll funcional */
 .scrollbar-hide {
