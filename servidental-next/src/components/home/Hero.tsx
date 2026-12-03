@@ -25,6 +25,7 @@ type TitlePart = {
 type Slide = {
   id: number;
   titleParts: TitlePart[];
+  subtitle?: string;
   cta: {
     text: string;
     href: string;
@@ -39,9 +40,10 @@ const slides: Slide[] = [
   {
     id: 1,
     titleParts: [
-      { text: 'SU EQUIPO DENTAL' },
-      { text: 'A UN CLICK', highlighted: true },
+      { text: 'Equipo dental' },
+      { text: 'Costa Rica', highlighted: true },
     ],
+    subtitle: 'Venta, instalación, capacitación y servicio técnico especializado',
     cta: {
       text: 'Tienda en línea',
       href: '/tienda',
@@ -230,6 +232,12 @@ export default function HeroCarousel() {
                           </span>
                         ))}
                       </TitleTag>
+
+                      {slide.subtitle && (
+                        <p className="text-base sm:text-lg md:text-xl text-[#383536] font-medium mb-4 md:mb-6 max-w-sm lg:max-w-md">
+                          {slide.subtitle}
+                        </p>
+                      )}
 
                       {/* CTA Button */}
                       <Link
